@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Download GTA 5</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #0d0d0d;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    background: #1c1c1c;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+  }
+
+  img {
+    width: 120px;
+    margin-bottom: 20px;
+  }
+
+  button {
+    padding: 12px 30px;
+    font-size: 18px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .progress-container {
+    display: none;
+    margin-top: 20px;
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 20px;
+    width: 0%;
+    background: limegreen;
+  }
+
+  #message {
+    display: none;
+    font-size: 26px;
+    color: red;
+    font-weight: bold;
+    text-align: center;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="downloadCard">
+  <img src="gta.png" alt="GTA 5">
+  <h2>Grand Theft Auto V</h2>
+  <button onclick="startDownload()">Download</button>
+
+  <div class="progress-container" id="progressBox">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <p id="status"></p>
+</div>
+
+<div id="message">
+  bhen ke laude 😭<br><br>
+  kyu nhi ho rhi padhai 📚
+</div>
+
+<script>
+function startDownload() {
+  const progressBox = document.getElementById("progressBox");
+  const progressBar = document.getElementById("progressBar");
+  const status = document.getElementById("status");
+
+  progressBox.style.display = "block";
+  status.innerText = "Downloading...";
+
+  let progress = 0;
+
+  const interval = setInterval(() => {
+    progress++;
+    progressBar.style.width = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      // wait total ~10 seconds
+      setTimeout(() => {
+        document.getElementById("downloadCard").style.display = "none";
+        document.getElementById("message").style.display = "block";
+      }, 200);
+    }
+  }, 100); // 100ms × 100 = 10 seconds
+}
+</script>
+
+</body>
+</html>
